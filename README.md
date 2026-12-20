@@ -3,6 +3,8 @@
 基于官方平面图/立体图程序化生成的中山大学广州校区南校园**微缩沙盘风格 3D 地图**。
 全校园低多边形沙盘 + 36 处地标（30 个网页标签；含东南西北四座校门、博物馆、图书馆、中山楼、岭南学院、学人馆、惺亭/八角亭等）+ 68 片球场与 4 座田径场，可导出 `.glb`，用 three.js 网页离线交互浏览。
 
+**在线浏览（GitHub Pages）**：<https://kjjzhang.github.io/sysu_guangzhou_south_campus_3d_map/>
+
 ## 效果预览
 
 | 鸟瞰主视角 | 正俯视 | 大草坪特写 |
@@ -20,7 +22,7 @@ sysu-map/
 │  ├─ extract_map.py         # 平面图 → 矢量数据 JSON + QA 叠加图（建筑/球场/田径场/水系/绿地/树/校界）
 │  ├─ build_landmarks.py     # 生成 data/landmarks.json 与 web/landmarks.json（地标锚点/校界轮廓）
 │  ├─ build_scene.py         # Blender 无头：读 JSON → 建场景 → 导出 .glb → 渲染预览
-│  ├─ build_single_html.py   # 打包单文件 HTML（three.js + 模型 + 地标 + 楼号内联）
+│  ├─ build_single_html.py   # 打包单文件 HTML（three.js + 模型 + 地标 + 楼号内联）→ dist/ 与 docs/index.html
 │  ├─ render_previews.py     # 从已有 .blend 重渲 3 张预览（只调相机/灯光时用）
 │  ├─ rebuild.py             # 分阶段重建入口：--stage extract|landmarks|scene|preview|web|verify|all
 │  ├─ contact_sheet.py       # 把预览图 + 网页截图拼成一张 ≤1 MB 缩略总览
@@ -40,22 +42,30 @@ sysu-map/
 │  └─ landmarks.json         # 地标标注数据 + 校界轮廓（供自动取景）
 ├─ web_single/entry.js       # 单文件版入口（import ../web/viewer.js；three + 模型 + 地标全部内联）
 ├─ dist/                     # 单文件成品（git 忽略）：中山大学南校区3D沙盘.html
-├─ docs/images/              # README 预览图（仓库内可渲染）
+├─ docs/
+│  ├─ index.html             # 单文件演示（GitHub Pages 在线版，与 dist/ 同产物）
+│  └─ images/                # README 预览图（仓库内可渲染）
 └─ README.md
 ```
 
 ## 如何查看
 
-**方式一：单文件（推荐，无需服务器/网络）** —— 直接双击打开：
+**方式一：在线浏览（GitHub Pages）** —— 直接打开：
+
+<https://kjjzhang.github.io/sysu_guangzhou_south_campus_3d_map/>
+
+首次载入约 15 MB，无需下载或启动服务器。
+
+**方式二：单文件（无需服务器/网络）** —— 直接双击打开：
 
 ```
 dist/中山大学南校区3D沙盘.html
 ```
 
 约 14.8 MB，three.js r170 + 10 MB 模型（base64 内联）+ 地标与楼号数据全部打包在一个 HTML 里，可随意拷贝分享。
-重新生成：`python scripts/build_single_html.py`（需要 Node/npx 以调用 esbuild，产物写入 `dist/`）。
+重新生成：`python scripts/build_single_html.py`（需要 Node/npx 以调用 esbuild，产物写入 `dist/` 并同步到 `docs/index.html`）。
 
-**方式二：本地服务**
+**方式三：本地服务**
 
 ```bash
 python scripts/serve.py
@@ -66,7 +76,7 @@ python scripts/serve.py
 交互方式：
 
 - **拖拽** 旋转视角，**滚轮** 缩放，**右键拖拽** 平移（OrbitControls 阻尼）。
-- 右上角按钮：**鸟瞰 / 正俯视 / 中轴线 / 湖畔** 四个预设视角；**自动旋转**、**地标名称** 两个开关。
+- 右上角按钮：**鸟瞰 / 正俯视 / 中轴线 / 湖畔** 四个预设视角；**自动旋转**、**地标名称**、**楼栋编号** 三个开关。
   鸟瞰 / 正俯视按当前窗口比例自动取景（用校界轮廓求最近相机距离），任何屏幕都把全校装进画面。
 - 地标标签带引线（锚点圆点 + 细线连到标签），按 2D 候选位自动避让重叠。
 - **官方楼号**（右上角「楼栋编号」按钮可开关，默认开启）：在建筑上叠加学校官方楼号（如 492 怀士堂、335 图书馆、543/551 博物馆），

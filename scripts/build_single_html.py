@@ -1,7 +1,9 @@
 """把网页查看器打包成单个可双击打开的 HTML（three.js + 模型 + 地标数据全部内联）。
 
 用法: /c/Python314/python scripts/build_single_html.py
-产物: dist/中山大学南校区3D沙盘.html （file:// 直接打开，无需服务器/网络）
+产物:
+  dist/中山大学南校区3D沙盘.html （file:// 直接打开，无需服务器/网络）
+  docs/index.html               （与 dist 同内容，供 GitHub Pages 在线演示）
 
 步骤:
 1. esbuild 打包 web_single/entry.js（依赖 web/vendor/ 下已下载的 three r170）→ web_single/bundle.js
@@ -83,6 +85,12 @@ def main():
     with open(out, 'w', encoding='utf-8', newline='\n') as f:
         f.write(html)
     print('wrote', out)
+    # 同步到 docs/index.html：GitHub Pages 在线演示（main 分支 /docs 目录发布）
+    pages_out = os.path.join(ROOT, 'docs', 'index.html')
+    os.makedirs(os.path.dirname(pages_out), exist_ok=True)
+    with open(pages_out, 'w', encoding='utf-8', newline='\n') as f:
+        f.write(html)
+    print('wrote', pages_out, '(GitHub Pages)')
     print('size MB: %.2f' % (os.path.getsize(out) / 1e6))
     print('bundle KB: %.0f' % (len(js) / 1024))
 
