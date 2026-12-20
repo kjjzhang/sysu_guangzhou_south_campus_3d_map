@@ -1,0 +1,1256 @@
+{
+ "landmarks": [
+  {
+   "id": "swasey",
+   "name_zh": "怀士堂",
+   "name_en": "Swasey Hall",
+   "kind": "swasey",
+   "anchor_px": [
+    7825,
+    4184
+   ],
+   "anchor_m": [
+    -5.63,
+    -115.44
+   ],
+   "floors": 2,
+   "ridge_deg": 168.9,
+   "bldg_id": 355,
+   "size": [
+    30.04,
+    29.95
+   ],
+   "note": "flat map bldg 492 怀士堂 (south end of 大草坪); 3D map label 怀士堂. Polygon 355 (public). R6: 精模: 双前凸山花方塔 + 中央凹廊砖方柱 + 绿瓦大屋顶 + 石阶."
+  },
+  {
+   "id": "grant",
+   "name_zh": "格兰堂",
+   "name_en": "Grant Hall (Clock Tower)",
+   "kind": "clock",
+   "anchor_px": [
+    8449,
+    3567
+   ],
+   "anchor_m": [
+    150.55,
+    38.77
+   ],
+   "floors": 4,
+   "ridge_deg": 168.2,
+   "bldg_id": 278,
+   "size": [
+    34.33,
+    27.42
+   ],
+   "note": "flat map bldg 333 格兰堂 + 3D map label 格兰堂 (student activity centre, clock tower 大钟楼). Polygon 278 (teach). Polygon centroid falls outside the concave outline; anchor snapped 1.2 m to the nearest interior point."
+  },
+  {
+   "id": "blackstone",
+   "name_zh": "黑石屋",
+   "name_en": "Blackstone Lodge",
+   "kind": "hall",
+   "anchor_px": [
+    8093,
+    3950
+   ],
+   "anchor_m": [
+    61.4,
+    -56.88
+   ],
+   "floors": 2,
+   "ridge_deg": 157.6,
+   "bldg_id": 359,
+   "size": [
+    20.25,
+    9.75
+   ],
+   "note": "flat map bldg 306 黑石屋 + 3D map label 黑石屋. Footprint is split by extraction into polygons 359 (main, used here) and 358 (wing, c=(53.6,-69.7)); anchor on 359."
+  },
+  {
+   "id": "martin",
+   "name_zh": "马丁堂",
+   "name_en": "Martin Hall",
+   "kind": "hall",
+   "anchor_px": [
+    8181,
+    3515
+   ],
+   "anchor_m": [
+    83.33,
+    51.7
+   ],
+   "floors": 3,
+   "ridge_deg": 168.3,
+   "bldg_id": 280,
+   "size": [
+    49.58,
+    20.71
+   ],
+   "note": "flat map bldg 334 马丁堂 + 3D map label 马丁堂. Polygon 280 (teach)."
+  },
+  {
+   "id": "zhongshanlou",
+   "name_zh": "中山楼",
+   "name_en": "Zhongshan Building",
+   "kind": "zhongshanlou",
+   "anchor_px": [
+    7479,
+    4790
+   ],
+   "anchor_m": [
+    -92.11,
+    -266.95
+   ],
+   "floors": 5,
+   "ridge_deg": 168.4,
+   "bldg_id": 247,
+   "size": [
+    64.27,
+    63.68
+   ],
+   "note": "flat map bldg 474 中山楼 + 3D map label 中山楼. R23 (调研+官方 2023 总平面图): 2002 年落成的行政办公楼 (曾宪梓捐建), \"E\" 形平面 (ZSL_BARS_L), 橙红砖 + 白色腰线窗格 + 平屋顶, 东侧连接体中轴白色钟面钟塔 (仿旧大钟楼) + 白色格栅圆筒冠. Polygon centroid falls outside the concave outline; anchor snapped 19.8 m to the nearest interior point."
+  },
+  {
+   "id": "yongfang",
+   "name_zh": "永芳堂",
+   "name_en": "Yongfang Hall",
+   "kind": "modern",
+   "anchor_px": [
+    7193,
+    3827
+   ],
+   "anchor_m": [
+    -163.53,
+    -26.15
+   ],
+   "floors": 4,
+   "ridge_deg": 169.4,
+   "bldg_id": 267,
+   "size": [
+    68.91,
+    36.92
+   ],
+   "note": "flat map bldg 503 永芳堂 + 3D map label 永芳堂. Polygon 267 (teach)."
+  },
+  {
+   "id": "library",
+   "name_zh": "图书馆",
+   "name_en": "University Library",
+   "kind": "library",
+   "anchor_px": [
+    8600,
+    3248
+   ],
+   "anchor_m": [
+    188.09,
+    118.47
+   ],
+   "floors": 5,
+   "ridge_deg": 77.9,
+   "bldg_id": 296,
+   "size": [
+    131.03,
+    83.98
+   ],
+   "note": "flat map bldg 335 图书馆 + 3D map label 图书馆. R23 (调研+官方 2023 总平面图): 南校园总馆 (1982 现馆舍, 2004 扩建, 3 万余 m2) — 按官方图实测轮廓 LIB_OUTLINE_L 重建: 红砖 + 白色线脚 + 绿琉璃瓦四坡屋顶 (R24), 中庭内院, 西立面宽台阶入口 + 2004 扩建玻璃幕墙中庭. R25: 北半体量简化 — 原 5 条碎条合并为 A1/A2/B/C 四块 (步进更少, 6 块绿瓦屋顶)."
+  },
+  {
+   "id": "chen_yinke",
+   "name_zh": "陈寅恪故居",
+   "name_en": "Chen Yinke Former Residence",
+   "kind": "hall",
+   "anchor_px": [
+    8369,
+    3784
+   ],
+   "anchor_m": [
+    130.43,
+    -15.45
+   ],
+   "floors": 2,
+   "ridge_deg": 168.3,
+   "bldg_id": null,
+   "size": null,
+   "note": "flat map bldg 309 陈寅恪故居 (footprint ~86x56 px = 21.5x14 m) + 3D map label 陈寅恪故居. No matching polygon in buildings.json: the footprint is fragmented by the printed 309/陈寅恪故居 text and falls below the extraction threshold; anchor = visual centre of the pink footprint (ridge_deg from the footprint orientation, ~168 deg like its neighbours)."
+  },
+  {
+   "id": "liang_qiuju",
+   "name_zh": "梁銶琚堂",
+   "name_en": "Liang Qiu Ju Hall",
+   "kind": "modern",
+   "anchor_px": [
+    7466,
+    4379
+   ],
+   "anchor_m": [
+    -95.19,
+    -164.25
+   ],
+   "floors": 4,
+   "ridge_deg": 81.3,
+   "bldg_id": 352,
+   "size": [
+    70.63,
+    62.68
+   ],
+   "note": "flat map bldg 487 梁銶琚堂 + 3D map label 梁銶琚堂. Polygon 352 (public, L-shaped)."
+  },
+  {
+   "id": "yingdong_gym",
+   "name_zh": "英东体育馆",
+   "name_en": "Ying Tung Gymnasium",
+   "kind": "modern",
+   "anchor_px": [
+    8984,
+    3879
+   ],
+   "anchor_m": [
+    284.29,
+    -39.29
+   ],
+   "floors": 4,
+   "ridge_deg": 0.6,
+   "bldg_id": 360,
+   "size": [
+    63.73,
+    40.79
+   ],
+   "note": "flat map bldg 302 英东体育馆 + 3D map label 英东体育馆. Polygon 360 (public, large-span hall)."
+  },
+  {
+   "id": "xingting",
+   "name_zh": "惺亭",
+   "name_en": "Xingting Pavilion",
+   "kind": "pavilion",
+   "anchor_px": [
+    8000,
+    3288
+   ],
+   "anchor_m": [
+    38.2,
+    108.5
+   ],
+   "floors": 1,
+   "ridge_deg": 169.8,
+   "bldg_id": null,
+   "size": null,
+   "note": "flat map 惺亭 + 3D map label 惺亭: 八角攒尖顶钟亭 (Henry Murphy, 1928), 蓝紫琉璃瓦 + 朱红柱 + 花岗岩栏杆, 重挂在亭中的铁钟. R2: rebuilt as a real octagonal pavilion; the old bldg 174 (ring walk) is no longer a building."
+  },
+  {
+   "id": "north_paifang",
+   "name_zh": "北门牌坊",
+   "name_en": "North Gate Archway",
+   "kind": "north_gate",
+   "anchor_px": [
+    8499,
+    839
+   ],
+   "anchor_m": [
+    163.0,
+    720.8
+   ],
+   "floors": 0,
+   "ridge_deg": -4.0,
+   "bldg_id": null,
+   "size": null,
+   "note": "Gate/arch structure drawn at the north tip of 北门广场 (flat map, px ~8447-8567 x 805-872). Its centroid is ~36 m north of the extracted campus boundary (the boundary follows the building mask and stops at the plaza). R2: rebuilt as the 2001 granite 六柱五间冲天式牌坊 (仿石牌老牌坊, ~25.3 m wide, 12 columns in two rows, no tile roof)."
+  },
+  {
+   "id": "yichou_paifang",
+   "name_zh": "乙丑进士牌坊",
+   "name_en": "Yichou Jinshi Archway",
+   "kind": "paifang",
+   "anchor_px": [
+    7707,
+    3250
+   ],
+   "anchor_m": [
+    -35.07,
+    118.05
+   ],
+   "floors": 0,
+   "ridge_deg": 0.0,
+   "bldg_id": null,
+   "size": null,
+   "note": "Purple bar symbol on the walk NW of 惺亭, labelled 乙丑进士牌坊 on the flat map and 乙丑进士牌坊 on the 3D map. Bar ~3 x 14 m, oriented N-S."
+  },
+  {
+   "id": "sun_yat_sen_statue",
+   "name_zh": "孙中山像",
+   "name_en": "Sun Yat-sen Statue",
+   "kind": "statue",
+   "anchor_px": [
+    7939,
+    3607
+   ],
+   "anchor_m": [
+    22.93,
+    28.8
+   ],
+   "floors": 0,
+   "ridge_deg": 0.0,
+   "bldg_id": null,
+   "size": null,
+   "note": "Plinth rectangle (public colour, ~54x42 px = 13.5x10.5 m) at the north end of 大草坪 on the flat map; 3D map shows the white statue figure at the north end of the big lawn. No text label on either map."
+  },
+  {
+   "id": "big_lawn",
+   "name_zh": "大草坪",
+   "name_en": "Big Lawn",
+   "kind": "lawn",
+   "anchor_px": [
+    7895,
+    3816
+   ],
+   "anchor_m": [
+    11.95,
+    -23.52
+   ],
+   "floors": 0,
+   "ridge_deg": 0.0,
+   "bldg_id": null,
+   "size": null,
+   "note": "The big lawn in front of 怀士堂 (3D map shows it with the statue at its north end). Not present in data/green.json: its turf is drawn in the darker lawn shade (RGB ~100,140,65) which label_map classifies as tree. Polygon segmented from that colour (area ~3880 m2, x -15..38, y -90..46 m); poly_m included for reuse.",
+   "poly_m": [
+    [
+     10.18,
+     45.55
+    ],
+    [
+     -0.32,
+     -13.45
+    ],
+    [
+     -2.57,
+     -15.2
+    ],
+    [
+     -1.82,
+     -20.95
+    ],
+    [
+     -4.07,
+     -22.95
+    ],
+    [
+     -5.07,
+     -36.2
+    ],
+    [
+     -7.32,
+     -38.2
+    ],
+    [
+     -6.57,
+     -43.7
+    ],
+    [
+     -9.07,
+     -45.95
+    ],
+    [
+     -8.07,
+     -50.95
+    ],
+    [
+     -10.57,
+     -53.7
+    ],
+    [
+     -9.82,
+     -59.45
+    ],
+    [
+     -12.07,
+     -61.2
+    ],
+    [
+     -11.32,
+     -66.95
+    ],
+    [
+     -13.07,
+     -68.45
+    ],
+    [
+     -11.82,
+     -74.2
+    ],
+    [
+     -14.82,
+     -76.45
+    ],
+    [
+     -9.57,
+     -86.2
+    ],
+    [
+     -0.07,
+     -89.95
+    ],
+    [
+     13.43,
+     -87.95
+    ],
+    [
+     17.93,
+     -83.7
+    ],
+    [
+     14.93,
+     -75.45
+    ],
+    [
+     17.43,
+     -73.7
+    ],
+    [
+     21.68,
+     -44.95
+    ],
+    [
+     23.93,
+     -43.2
+    ],
+    [
+     23.18,
+     -37.45
+    ],
+    [
+     25.68,
+     -35.7
+    ],
+    [
+     26.43,
+     -22.7
+    ],
+    [
+     28.93,
+     -20.45
+    ],
+    [
+     28.18,
+     -14.7
+    ],
+    [
+     30.43,
+     -12.7
+    ],
+    [
+     29.68,
+     -7.45
+    ],
+    [
+     35.18,
+     10.05
+    ],
+    [
+     34.43,
+     25.55
+    ],
+    [
+     37.43,
+     25.8
+    ],
+    [
+     38.43,
+     37.8
+    ],
+    [
+     15.68,
+     42.3
+    ]
+   ]
+  },
+  {
+   "id": "museum",
+   "name_zh": "博物馆",
+   "name_en": "University Museum",
+   "kind": "museum",
+   "anchor_px": [
+    7240,
+    3113
+   ],
+   "anchor_m": [
+    -151.88,
+    152.3
+   ],
+   "floors": 3,
+   "ridge_deg": 168.1,
+   "bldg_id": 299,
+   "size": [
+    143.44,
+    111.58
+   ],
+   "note": "flat map bldg 543 博物馆 + 3D map label 博物馆 (新博物馆, 红砖绿瓦, 地上3层, 建筑在 惺亭—乙丑进士牌坊—八角亭 轴线西端). Polygon 299 (teach). R2: rebuilt as brick landmark with green roofs and an east arcade facing the 八角亭 forecourt. R16: split into separate 543 博物馆 and 551 物理学院 (red brick + green tile roofs), not connected. R26 (调研+官方 2023 总平面图): 543 博物馆/校史馆 (2019 动工, 2022 落成, 2024 开馆; 地上3层/地下2层, 约 3.3 万 m2) 实拍为红砖绿瓦 + 底层拱券: 按官方图分 6 块 (MUS_LOCAL_BLOCKS) 环绕矩形中庭, 各块起绿琉璃瓦四坡顶 (东翼三段屋脊, 中段入口厅略高) + 白色檐口/腰线 + 东立面底层白柱廊 + 东入口门楼 (拱门/匾额/绿瓦顶); 去掉 R20 屋面假绿地与文字噪点假天井.",
+   "front_deg": 0.0,
+   "polys": {
+    "main543": [
+     [
+      -123.39,
+      203.04
+     ],
+     [
+      -122.33,
+      201.99
+     ],
+     [
+      -122.53,
+      197.28
+     ],
+     [
+      -118.69,
+      195.2
+     ],
+     [
+      -117.86,
+      192.47
+     ],
+     [
+      -120.33,
+      190.15
+     ],
+     [
+      -123.54,
+      190.05
+     ],
+     [
+      -129.73,
+      159.69
+     ],
+     [
+      -132.01,
+      158.3
+     ],
+     [
+      -138.5,
+      159.55
+     ],
+     [
+      -144.31,
+      132.69
+     ],
+     [
+      -144.11,
+      128.31
+     ],
+     [
+      -138.18,
+      126.99
+     ],
+     [
+      -137.32,
+      125.82
+     ],
+     [
+      -143.4,
+      92.45
+     ],
+     [
+      -145.83,
+      91.33
+     ],
+     [
+      -213.45,
+      105.91
+     ],
+     [
+      -214.3,
+      109.28
+     ],
+     [
+      -207.02,
+      147.65
+     ],
+     [
+      -204.66,
+      149.75
+     ],
+     [
+      -198.6,
+      149.59
+     ],
+     [
+      -195.78,
+      163.85
+     ],
+     [
+      -193.17,
+      165.27
+     ],
+     [
+      -190.64,
+      168.99
+     ],
+     [
+      -167.92,
+      188.97
+     ],
+     [
+      -149.63,
+      206.67
+     ]
+    ],
+    "arm551": [
+     [
+      -119.05,
+      197.02
+     ],
+     [
+      -115.83,
+      199.28
+     ],
+     [
+      -105.47,
+      197.25
+     ],
+     [
+      -102.41,
+      195.74
+     ],
+     [
+      -51.72,
+      185.9
+     ],
+     [
+      -50.58,
+      181.66
+     ],
+     [
+      -54.73,
+      161.93
+     ],
+     [
+      -57.22,
+      160.56
+     ],
+     [
+      -68.92,
+      163.2
+     ],
+     [
+      -70.31,
+      165.92
+     ],
+     [
+      -69.54,
+      170.06
+     ],
+     [
+      -106.61,
+      177.1
+     ],
+     [
+      -107.47,
+      173.46
+     ],
+     [
+      -110.07,
+      171.32
+     ],
+     [
+      -121.41,
+      173.7
+     ],
+     [
+      -122.81,
+      175.65
+     ]
+    ]
+   },
+   "courtyard_holes": [
+    [
+     [
+      -186.02,
+      122.66
+     ],
+     [
+      -185.36,
+      124.25
+     ],
+     [
+      -183.72,
+      123.8
+     ],
+     [
+      -179.79,
+      124.49
+     ],
+     [
+      -177.32,
+      123.3
+     ],
+     [
+      -174.74,
+      124.55
+     ],
+     [
+      -171.73,
+      124.55
+     ],
+     [
+      -169.31,
+      123.05
+     ],
+     [
+      -166.45,
+      123.35
+     ],
+     [
+      -165.29,
+      124.31
+     ],
+     [
+      -163.24,
+      123.55
+     ],
+     [
+      -160.62,
+      124.45
+     ],
+     [
+      -158.92,
+      123.66
+     ],
+     [
+      -159.57,
+      121.8
+     ],
+     [
+      -159.18,
+      117.71
+     ],
+     [
+      -165.23,
+      117.32
+     ],
+     [
+      -167.09,
+      118.3
+     ],
+     [
+      -169.2,
+      117.47
+     ],
+     [
+      -170.85,
+      118.3
+     ],
+     [
+      -174.19,
+      117.54
+     ],
+     [
+      -174.86,
+      118.83
+     ],
+     [
+      -177.31,
+      119.8
+     ],
+     [
+      -179.8,
+      117.45
+     ],
+     [
+      -183.53,
+      118.3
+     ],
+     [
+      -185.12,
+      117.78
+     ]
+    ],
+    [
+     [
+      -175.77,
+      166.81
+     ],
+     [
+      -151.29,
+      161.82
+     ],
+     [
+      -151.93,
+      158.61
+     ],
+     [
+      -154.29,
+      156.81
+     ],
+     [
+      -158.06,
+      138.93
+     ],
+     [
+      -156.88,
+      136.34
+     ],
+     [
+      -157.81,
+      131.28
+     ],
+     [
+      -182.12,
+      136.28
+     ],
+     [
+      -181.26,
+      140.92
+     ],
+     [
+      -177.8,
+      141.33
+     ],
+     [
+      -176.92,
+      142.05
+     ],
+     [
+      -173.35,
+      158.03
+     ],
+     [
+      -173.53,
+      160.49
+     ],
+     [
+      -176.45,
+      162.23
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "physics",
+   "name_zh": "物理学院",
+   "name_en": "School of Physics",
+   "kind": "physics_label",
+   "anchor_px": [
+    7502,
+    2997
+   ],
+   "anchor_m": [
+    -86.44,
+    181.34
+   ],
+   "floors": 3,
+   "ridge_deg": 168.1,
+   "bldg_id": null,
+   "size": null,
+   "note": "551 号楼的名称标注 (几何体由 museum 地标的 arm551 部分生成): 红砖绿瓦; 与 543 博物馆是两栋分开的建筑."
+  },
+  {
+   "id": "bajiaoting",
+   "name_zh": "八角亭",
+   "name_en": "Octagonal Pavilion",
+   "kind": "pavilion_oct2",
+   "anchor_px": [
+    7365,
+    3174
+   ],
+   "anchor_m": [
+    -120.5,
+    137.0
+   ],
+   "floors": 0,
+   "ridge_deg": 0.0,
+   "bldg_id": null,
+   "size": null,
+   "note": "flat map 紫色八角符号 + 八角亭 label at the museum forecourt east of 博物馆. 重檐攒尖顶亭阁 (1919), 紫蓝色琉璃瓦, 朱红柱; R2 landmark."
+  },
+  {
+   "id": "south_gate",
+   "name_zh": "南门",
+   "name_en": "South Gate",
+   "kind": "gate_main",
+   "anchor_px": [
+    7434,
+    6092
+   ],
+   "anchor_m": [
+    -103.3,
+    -592.5
+   ],
+   "floors": 0,
+   "ridge_deg": -7.7,
+   "bldg_id": null,
+   "size": null,
+   "note": "flat map 南门 red label + small gate bar on 新港西路 (~32 m wide incl. side wings). 绿瓦飞檐牌楼: red-brick piers, green tile roofs, white 中山大学 plaque; rebuilt R2."
+  },
+  {
+   "id": "east_gate",
+   "name_zh": "东门",
+   "name_en": "East Gate",
+   "kind": "gate_side",
+   "anchor_px": [
+    10076,
+    4570
+   ],
+   "anchor_m": [
+    557.2,
+    -212.0
+   ],
+   "floors": 0,
+   "ridge_deg": 20.6,
+   "bldg_id": null,
+   "size": null,
+   "note": "flat map 东门 red label on 新港西路 at the 园东路 entry (near 鹭江站). Red-brick piers + green tile roofs + white 中山大学 plaque; rebuilt R2."
+  },
+  {
+   "id": "west_gate",
+   "name_zh": "西门",
+   "name_en": "West Gate",
+   "kind": "gate_side",
+   "anchor_px": [
+    5180,
+    5440
+   ],
+   "anchor_m": [
+    -666.8,
+    -429.5
+   ],
+   "floors": 0,
+   "ridge_deg": -4.8,
+   "bldg_id": null,
+   "size": null,
+   "note": "flat map 西门 red label on 新港西路 between 科技园一期/二期 (西门不朝西, 朝南向开). Red-brick piers + green tile roofs + white 中山大学 plaque; rebuilt R2."
+  },
+  {
+   "id": "ln_complex",
+   "name_zh": "岭南学院",
+   "name_en": "Lingnan College",
+   "kind": "ln_complex",
+   "anchor_px": [
+    8754,
+    1420
+   ],
+   "anchor_m": [
+    226.79,
+    575.56
+   ],
+   "floors": 5,
+   "ridge_deg": 168.6,
+   "bldg_id": 324,
+   "size": [
+    87.83,
+    69.92
+   ],
+   "note": "flat map 392 黄铭衍堂 + 394 叶葆定堂 + 林护堂 + 黄传经堂 (院落综合体, 内院有圆形水池). R4: rebuilt as light-stone + teal glass courtyard complex. R25 (调研+官方 2023 总平面图): 7 块实测分块 (LN_BLOCKS_L) 环绕 L 形内院; 394 北立面通高玻璃幕墙+白色阶梯墩+北入口台阶; 林护堂西立面红砖门楼; 水池圆心 (17.2,6.7); 5 层."
+  },
+  {
+   "id": "ln_admin",
+   "name_zh": "岭南行政中心（伍沾德堂）",
+   "name_en": "Lingnan Administration Centre (Wu Zhande Hall)",
+   "kind": "ln_brick",
+   "anchor_px": [
+    8091,
+    1785
+   ],
+   "anchor_m": [
+    61.01,
+    484.2
+   ],
+   "floors": 4,
+   "ridge_deg": 78.5,
+   "bldg_id": 322,
+   "size": [
+    40.5,
+    27.31
+   ],
+   "note": "flat map 586 伍沾德堂/岭南行政中心. R4: red brick + cream bands + white portico landmark.",
+   "web": false
+  },
+  {
+   "id": "xueren",
+   "name_zh": "学人馆",
+   "name_en": "Xueren Hall (Sci-Tech & Culture Exchange Centre)",
+   "kind": "xueren",
+   "anchor_px": [
+    8156,
+    1434
+   ],
+   "anchor_m": [
+    77.29,
+    572.14
+   ],
+   "floors": 15,
+   "ridge_deg": 90.0,
+   "bldg_id": 372,
+   "size": [
+    99.5,
+    39.25
+   ],
+   "note": "flat map 588 科技文化交流中心（学人馆）. R4: tall orange-red hotel-like slab with glass bands. R20: 15F modern hotel per research. R21: north annex 373 unified with main body. R22: clean flat-map-measured trapezoid footprint (XUEREN_FOOTPRINT_M in build_scene) as ONE unified 15F volume; extracted polygon jags/pseudo-courtyards and the 373 blob removed (extra_bldg_ids=[373] kept only so the generic building stays skipped / number label deduped).",
+   "extra_bldg_ids": [
+    373
+   ]
+  },
+  {
+   "id": "lingnan_hall",
+   "name_zh": "岭南堂",
+   "name_en": "Lingnan Hall",
+   "kind": "lingnan_hall",
+   "anchor_px": [
+    8265,
+    2024
+   ],
+   "anchor_m": [
+    104.53,
+    424.66
+   ],
+   "floors": 5,
+   "ridge_deg": 168.7,
+   "bldg_id": 318,
+   "size": [
+    18.29,
+    18.09
+   ],
+   "note": "flat map 577 岭南堂. R4: teal glass hall on a white-stone podium with front steps & stone lions."
+  },
+  {
+   "id": "wu_shunde_library",
+   "name_zh": "伍舜德图书馆",
+   "name_en": "Wu Shunde Library",
+   "kind": "wsd_library",
+   "anchor_px": [
+    8005,
+    2156
+   ],
+   "anchor_m": [
+    39.56,
+    391.64
+   ],
+   "floors": 5,
+   "ridge_deg": 78.7,
+   "bldg_id": 316,
+   "size": [
+    42.9,
+    34.47
+   ],
+   "note": "flat map 576 伍舜德图书馆. R4: cream modern library with tall vertical windows.",
+   "web": false
+  },
+  {
+   "id": "second_teaching",
+   "name_zh": "第二教学楼",
+   "name_en": "Second Teaching Building",
+   "kind": "second_teaching",
+   "anchor_px": [
+    8593,
+    1864
+   ],
+   "anchor_m": [
+    186.5,
+    464.66
+   ],
+   "floors": 4,
+   "ridge_deg": 168.9,
+   "bldg_id": 321,
+   "size": [
+    78.76,
+    59.66
+   ],
+   "note": "flat map 389 第二教学楼 (与 388 相邻合并成多边形 321). R6: 院落式红砖教学楼; R7 按官方立体图改为浅色平屋顶(非绿瓦). R27 (官方 2023 总平面图): 中庭改为真实开洞 (SECOND_TEACHING_COURT_L: 主院+东北角+东侧小院), 洞内壁红砖+洞底绿地, 米白腰线沿轮廓.",
+   "web": false
+  },
+  {
+   "id": "lifesci_1",
+   "name_zh": "生命科学楼群",
+   "name_en": "Life Sciences Building Complex",
+   "kind": "lifesci_court",
+   "anchor_px": [
+    7126,
+    5715
+   ],
+   "anchor_m": [
+    -180.41,
+    -498.09
+   ],
+   "floors": 5,
+   "ridge_deg": 74.5,
+   "bldg_id": 228,
+   "size": [
+    92.35,
+    79.09
+   ],
+   "note": "flat map 408 生命科学楼1号 (回字形, 中庭). R4: red brick + cream bands + green roofs courtyard building (A栋 18.5m)."
+  },
+  {
+   "id": "lifesci_2",
+   "name_zh": "生命科学楼2号",
+   "name_en": "Life Sciences Building No.2号",
+   "kind": "lifesci_tower",
+   "anchor_px": [
+    6792,
+    5731
+   ],
+   "anchor_m": [
+    -263.82,
+    -502.3
+   ],
+   "floors": 11,
+   "ridge_deg": 163.5,
+   "bldg_id": 225,
+   "size": [
+    64.8,
+    37.57
+   ],
+   "note": "flat map 生命科学楼2号. R4: red-brick high-rise tower with cream bands + green hip roof cap.",
+   "web": false
+  },
+  {
+   "id": "lifesci_3",
+   "name_zh": "生命科学楼3号",
+   "name_en": "Life Sciences Building No.3号",
+   "kind": "lifesci_tower",
+   "anchor_px": [
+    6501,
+    5667
+   ],
+   "anchor_m": [
+    -336.5,
+    -486.12
+   ],
+   "floors": 11,
+   "ridge_deg": 163.0,
+   "bldg_id": 226,
+   "size": [
+    69.48,
+    28.16
+   ],
+   "note": "flat map 生命科学楼3号. R4: red-brick high-rise tower with cream bands + green hip roof cap.",
+   "web": false
+  },
+  {
+   "id": "lifesci_4",
+   "name_zh": "生命科学楼4号",
+   "name_en": "Life Sciences Building No.4号",
+   "kind": "lifesci_tower",
+   "anchor_px": [
+    6246,
+    5601
+   ],
+   "anchor_m": [
+    -400.25,
+    -469.76
+   ],
+   "floors": 10,
+   "ridge_deg": 163.6,
+   "bldg_id": 227,
+   "size": [
+    46.12,
+    17.86
+   ],
+   "note": "flat map 生命科学楼4号. R4: red-brick high-rise tower with cream bands + green hip roof cap.",
+   "web": false
+  },
+  {
+   "id": "bagua_pool",
+   "name_zh": "八卦池",
+   "name_en": "Bagua Pond",
+   "kind": "bagua_pool",
+   "anchor_px": [
+    8205,
+    2317
+   ],
+   "anchor_m": [
+    89.4,
+    351.3
+   ],
+   "floors": 0,
+   "ridge_deg": 0.0,
+   "bldg_id": null,
+   "size": null,
+   "note": "岭南堂南侧（中轴线西侧）八角形水池: 黄色八角广场 + 蓝色八角水面 + 中央八角平台. 原被当成宿舍楼提取 (旧 id 207), R5 改为水池景观."
+  },
+  {
+   "id": "wenke",
+   "name_zh": "文科楼",
+   "name_en": "Liberal Arts Building",
+   "kind": "wenke",
+   "anchor_px": [
+    7956,
+    4621
+   ],
+   "anchor_m": [
+    27.23,
+    -224.59
+   ],
+   "floors": 4,
+   "ridge_deg": 171.0,
+   "bldg_id": 248,
+   "size": [
+    69.85,
+    42.56
+   ],
+   "note": "flat map 275 文科楼 (双中庭院落式). R6: rebuilt as brick + green roofs dual-courtyard landmark."
+  },
+  {
+   "id": "zhongwen",
+   "name_zh": "中文堂",
+   "name_en": "Chinese Department Hall",
+   "kind": "zhongwen",
+   "anchor_px": [
+    8241,
+    4604
+   ],
+   "anchor_m": [
+    98.5,
+    -220.43
+   ],
+   "floors": 4,
+   "ridge_deg": 94.8,
+   "bldg_id": 249,
+   "size": [
+    42.82,
+    42.5
+   ],
+   "note": "flat map 274 中文堂 (方形中庭院落式). R6: rebuilt as brick + green roofs courtyard landmark."
+  },
+  {
+   "id": "gym369",
+   "name_zh": "体育馆",
+   "name_en": "Gymnasium",
+   "kind": "gym369",
+   "anchor_px": [
+    9416,
+    1894
+   ],
+   "anchor_m": [
+    392.16,
+    457.06
+   ],
+   "floors": 3,
+   "ridge_deg": 84.1,
+   "bldg_id": 371,
+   "size": [
+    92.49,
+    83.01
+   ],
+   "note": "flat map 369 体育馆 (新馆, 体育馆旁 东区). R6: red-brick base + vertical windows + white cantilevered roof + clerestory."
+  },
+  {
+   "id": "fengsheng",
+   "name_zh": "丰盛堂",
+   "name_en": "Fengsheng Hall",
+   "kind": "fengsheng",
+   "anchor_px": [
+    7780,
+    1918
+   ],
+   "anchor_m": [
+    -16.89,
+    451.12
+   ],
+   "floors": 5,
+   "ridge_deg": 78.2,
+   "bldg_id": 320,
+   "size": [
+    82.06,
+    79.17
+   ],
+   "note": "flat map 583 丰盛堂 (回字形中空现代楼). R10: official-polygon prism. R27 (官方 2023 总平面图): 中庭改为真实开洞 (FENGSHENG_COURT_L: 南北向长院, 一端弧形凹边), 洞内壁红砖+洞底绿地, 米白腰线沿轮廓."
+  }
+ ]
+}

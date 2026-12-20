@@ -1,0 +1,42 @@
+{
+ "_comment": "逐栋屋顶/墙面色覆盖，依据官方《南校园立体地图》屋顶绘制；id 为 buildings.json 的稳定 id",
+ "229": {
+  "roof": "flat"
+ },
+ "231": {
+  "roof": "flat"
+ },
+ "315": {
+  "roof": "flat"
+ },
+ "361": {
+  "wall": "teach_white"
+ },
+ "230": {
+  "roof": "flat"
+ },
+ "245": {
+  "roof": "flat"
+ },
+ "258": {
+  "roof": "flat"
+ },
+ "263": {
+  "roof": "flat"
+ },
+ "251": {
+  "roof": "flat"
+ },
+ "362": {
+  "roof": "hip",
+  "wall": "brick"
+ },
+ "363": {
+  "roof": "hip",
+  "wall": "brick"
+ },
+ "50": {
+  "roof": "hip",
+  "wall": "brick"
+ }
+}

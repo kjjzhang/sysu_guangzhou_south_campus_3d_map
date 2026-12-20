@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>中山大学 · 广州校区南校园 3D 沙盘</title>
+<link rel="icon" href="data:,">
+<style>
+  html,body{margin:0;height:100%;overflow:hidden;font-family:"Noto Sans SC","Microsoft YaHei",system-ui,sans-serif}
+  #app{position:fixed;inset:0;background:radial-gradient(120% 90% at 50% 0%,#FBF7EC 0%,#F1E9D8 55%,#E3D8C3 100%)}
+  canvas{display:block}
+  #title{position:fixed;left:28px;top:22px;color:#3D3527;pointer-events:none;z-index:7}
+  #title h1{margin:0;font-size:22px;font-weight:600;letter-spacing:.08em}
+  #title p{margin:4px 0 0;font-size:12px;letter-spacing:.25em;color:#8A7C5E}
+  #legend{position:fixed;left:28px;bottom:24px;background:rgba(255,252,244,.82);border:1px solid #E3D8C3;
+          border-radius:12px;padding:10px 14px;font-size:12px;color:#4A4130;display:flex;gap:14px;backdrop-filter:blur(4px);z-index:7}
+  .sw{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+  #bar{position:fixed;right:24px;top:22px;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;max-width:60vw;z-index:7}
+  #bar button{border:1px solid #D8CBAF;background:rgba(255,252,244,.9);color:#4A4130;border-radius:999px;
+              padding:7px 14px;font-size:12.5px;cursor:pointer;transition:.15s}
+  #bar button:hover{background:#fff}
+  #bar button.on{background:#2F6B4F;border-color:#2F6B4F;color:#fff}
+  #leaders{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+  #leaders line{stroke:rgba(47,42,30,.5);stroke-width:1.1;stroke-linecap:round}
+  #leaders circle{fill:rgba(47,42,30,.8);stroke:#FBF6EA;stroke-width:1.2}
+  .label{position:fixed;transform:translate(-50%,-50%);padding:3px 9px;border-radius:8px;font-size:12px;
+         background:rgba(47,42,30,.84);color:#FBF6EA;white-space:nowrap;pointer-events:none;z-index:6;
+         transition:opacity .2s, background .25s;letter-spacing:.04em;opacity:0}
+  .label b{font-weight:600}.label span{opacity:.7;font-size:10.5px;margin-left:5px}
+  .label.flash{background:#C9A227;color:#1F1A0E}
+  .bno{position:fixed;transform:translate(-50%,-50%);font:600 11px/1 Consolas,"Courier New",monospace;
+       color:#3D3527;background:rgba(255,252,244,.8);border:1px solid rgba(120,105,70,.4);
+       border-radius:5px;padding:2px 5px;white-space:nowrap;pointer-events:none;z-index:5;
+       letter-spacing:.02em;opacity:0;transition:opacity .15s}
+  #loading{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;
+           background:#F4EFE4;color:#5C5138;font-size:14px;letter-spacing:.2em;z-index:10;transition:opacity .5s}
+  #loading.hide{opacity:0;pointer-events:none}
+</style>
+<script type="importmap">
+{"imports":{"three":"./vendor/three.module.js","three/addons/":"./vendor/addons/"}}
+</script>
+</head><body>
+<div id="app"></div>
+<svg id="leaders" xmlns="http://www.w3.org/2000/svg"></svg>
+<div id="title"><h1>中山大学 · 广州校区南校园</h1><p>SUN YAT-SEN UNIVERSITY · SOUTH CAMPUS</p></div>
+<div id="bar">
+  <button id="btnRotate" class="on" aria-pressed="true">自动旋转</button>
+  <button id="btnLabels" class="on" aria-pressed="true">地标名称</button>
+  <button id="btnNos" class="on" aria-pressed="true">楼栋编号</button>
+  <button data-view="hero">鸟瞰</button>
+  <button data-view="top">正俯视</button>
+  <button data-view="axis">中轴线</button>
+  <button data-view="lake">湖畔</button>
+</div>
+<div id="legend">
+  <span><i class="sw" style="background:#EAD9A0"></i>宿舍公寓</span>
+  <span><i class="sw" style="background:#B4573F"></i>教学科研</span>
+  <span><i class="sw" style="background:#D8D2DF"></i>公共配套</span>
+  <span><i class="sw" style="background:#6FB7C4"></i>水体</span>
+  <span><i class="sw" style="background:#A8C686"></i>绿地</span>
+</div>
+<div id="loading">正在搭建沙盘模型 …</div>
+<script type="module">import './viewer.js';</script>
+</body></html>
