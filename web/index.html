@@ -1,21 +1,25 @@
 <!doctype html>
 <html lang="zh-CN"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>中山大学 · 广州校区南校园 3D 沙盘</title>
 <link rel="icon" href="data:,">
 <style>
-  html,body{margin:0;height:100%;overflow:hidden;font-family:"Noto Sans SC","Microsoft YaHei",system-ui,sans-serif}
+  html,body{margin:0;height:100%;overflow:hidden;font-family:"Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;
+            overscroll-behavior:none;-webkit-tap-highlight-color:transparent}
   #app{position:fixed;inset:0;background:radial-gradient(120% 90% at 50% 0%,#FBF7EC 0%,#F1E9D8 55%,#E3D8C3 100%)}
   canvas{display:block}
-  #title{position:fixed;left:28px;top:22px;color:#3D3527;pointer-events:none;z-index:7}
+  #title{position:fixed;left:28px;top:22px;color:#3D3527;pointer-events:none;z-index:7;
+         -webkit-user-select:none;user-select:none}
   #title h1{margin:0;font-size:22px;font-weight:600;letter-spacing:.08em}
   #title p{margin:4px 0 0;font-size:12px;letter-spacing:.25em;color:#8A7C5E}
   #legend{position:fixed;left:28px;bottom:24px;background:rgba(255,252,244,.82);border:1px solid #E3D8C3;
-          border-radius:12px;padding:10px 14px;font-size:12px;color:#4A4130;display:flex;gap:14px;backdrop-filter:blur(4px);z-index:7}
+          border-radius:12px;padding:10px 14px;font-size:12px;color:#4A4130;display:flex;gap:14px;backdrop-filter:blur(4px);z-index:7;
+          -webkit-user-select:none;user-select:none}
   .sw{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
   #bar{position:fixed;right:24px;top:22px;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;max-width:60vw;z-index:7}
   #bar button{border:1px solid #D8CBAF;background:rgba(255,252,244,.9);color:#4A4130;border-radius:999px;
-              padding:7px 14px;font-size:12.5px;cursor:pointer;transition:.15s}
+              padding:7px 14px;font-size:12.5px;cursor:pointer;transition:.15s;touch-action:manipulation;
+              -webkit-user-select:none;user-select:none}
   #bar button:hover{background:#fff}
   #bar button.on{background:#2F6B4F;border-color:#2F6B4F;color:#fff}
   #leaders{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
@@ -30,9 +34,28 @@
        color:#3D3527;background:rgba(255,252,244,.8);border:1px solid rgba(120,105,70,.4);
        border-radius:5px;padding:2px 5px;white-space:nowrap;pointer-events:none;z-index:5;
        letter-spacing:.02em;opacity:0;transition:opacity .15s}
+  #hint{display:none;position:fixed;left:50%;bottom:calc(58px + env(safe-area-inset-bottom));transform:translateX(-50%);
+        background:rgba(47,42,30,.78);color:#FBF6EA;font-size:11px;letter-spacing:.04em;padding:6px 12px;
+        border-radius:999px;pointer-events:none;z-index:7;white-space:nowrap;opacity:.92;transition:opacity .6s}
+  #hint.gone{opacity:0}
   #loading{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;
            background:#F4EFE4;color:#5C5138;font-size:14px;letter-spacing:.2em;z-index:10;transition:opacity .5s}
   #loading.hide{opacity:0;pointer-events:none}
+  @media (pointer:coarse){ #hint{display:block} }
+  @media (max-width:720px){
+    #title{left:14px;right:14px;top:calc(10px + env(safe-area-inset-top))}
+    #title h1{font-size:17px;letter-spacing:.04em}
+    #title p{margin-top:2px;font-size:9px;letter-spacing:.14em}
+    #bar{left:12px;right:12px;top:calc(54px + env(safe-area-inset-top));max-width:none;gap:6px;justify-content:flex-start}
+    #bar button{padding:6px 11px;font-size:12px;min-height:32px}
+    #legend{left:10px;right:10px;bottom:calc(8px + env(safe-area-inset-bottom));justify-content:center;
+            flex-wrap:wrap;gap:3px 12px;padding:7px 10px;font-size:11px;border-radius:10px}
+    .sw{width:9px;height:9px;margin-right:4px}
+    .label{font-size:11px;padding:2px 7px}
+    .label span{display:none}
+    .bno{font-size:10px;padding:1px 4px}
+    #loading{font-size:12px;letter-spacing:.12em;padding:0 20px;text-align:center}
+  }
 </style>
 <script type="importmap">
 {"imports":{"three":"./vendor/three.module.js","three/addons/":"./vendor/addons/"}}
@@ -57,6 +80,7 @@
   <span><i class="sw" style="background:#6FB7C4"></i>水体</span>
   <span><i class="sw" style="background:#A8C686"></i>绿地</span>
 </div>
+<div id="hint">单指拖动旋转 · 双指缩放 / 平移</div>
 <div id="loading">正在搭建沙盘模型 …</div>
 <script type="module">import './viewer.js';</script>
 </body></html>

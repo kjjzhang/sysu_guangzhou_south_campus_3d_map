@@ -5,9 +5,12 @@ import { OrbitControls } from './vendor/addons/controls/OrbitControls.js';
 import { GLTFLoader } from './vendor/addons/loaders/GLTFLoader.js';
 
 const app = document.getElementById('app');
+// 触屏设备（手机/平板）：降低像素比与阴影贴图尺寸，减轻移动端 GPU 负担
+const IS_COARSE = (typeof matchMedia === 'function') &&
+  (matchMedia('(pointer: coarse)').matches || matchMedia('(hover: none)').matches);
 // logarithmicDepthBuffer: 大场景 (近远 5..9000 m) 下保持深度精度，避免近共面贴片/屋面闪烁
 const renderer = new THREE.WebGLRenderer({antialias:true, alpha:true, logarithmicDepthBuffer:true});
-renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setPixelRatio(Math.min(devicePixelRatio, IS_COARSE ? 1.5 : 2));
 renderer.setSize(innerWidth, innerHeight);
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
@@ -23,7 +26,8 @@ const camera = new THREE.PerspectiveCamera(42, innerWidth/innerHeight, 5, 9000);
 const hemi = new THREE.HemisphereLight(0xFFF8E8, 0xB9C2CC, 1.15); scene.add(hemi);
 const sun = new THREE.DirectionalLight(0xFFF0D8, 2.4);
 sun.position.set(700, 1000, 550); sun.castShadow = true;
-sun.shadow.mapSize.set(4096, 4096);
+const shadowSize = IS_COARSE ? 2048 : 4096;
+sun.shadow.mapSize.set(shadowSize, shadowSize);
 // Campus spans ~1790 x 1305 m centred near (-92, 0, -32) in three coords (three z = -blender y).
 const sc = sun.shadow.camera;
 sc.left=-1150; sc.right=1150; sc.top=1150; sc.bottom=-1150; sc.near=100; sc.far=3200;
@@ -36,12 +40,22 @@ controls.maxPolarAngle = Math.PI*0.47; controls.minDistance = 90; controls.maxDi
 controls.autoRotate = true; controls.autoRotateSpeed = 0.45;
 controls.target.set(-92, 10, -32);
 
+// 触屏操作提示：首次触摸画面或 12 秒后自动淡出
+const hintEl = document.getElementById('hint');
+if(hintEl){
+  const hideHint = ()=>hintEl.classList.add('gone');
+  renderer.domElement.addEventListener('pointerdown', hideHint, {once:true});
+  setTimeout(hideHint, 12000);
+}
+
 // ---- 相机预设 -----------------------------------------------------------------
 // hero / top 根据模型包围盒自动取景（任意窗口比例下都把全校装进画面）；
 // axis / lake 是手工近景机位。
 const VIEWS = {
-  hero: {pos:[620, 560, 760],   tgt:[-92, 0, -32], fit:true,  dir:[712, 560, 792], ty:10},
-  top:  {pos:[-92, 2000, -30],  tgt:[-92, 0, -32], fit:true,  dir:[0, 1, 0.002],    ty:0},
+  hero: {pos:[620, 560, 760],   tgt:[-92, 0, -32], fit:true,  dir:[712, 560, 792], ty:10,
+         pdir:[1065, 1300, 0]},  // 竖屏：东西向俯视约 50°，校园长轴竖放，画面更大
+  top:  {pos:[-92, 2000, -30],  tgt:[-92, 0, -32], fit:true,  dir:[0, 1, 0.002],    ty:0,
+         pdir:[0.002, 1, 0]},    // 竖屏：俯视图旋转 90°，长轴竖放
   axis: {pos:[12, 120, 330],    tgt:[12, 10, -80]},
   lake: {pos:[660.3, 150, 253.8], tgt:[480.3, 0, 73.8]},
 };
@@ -59,7 +73,7 @@ function computeFit(view){
   const box = modelBox;
   const c = box.getCenter(new THREE.Vector3());
   const target = new THREE.Vector3(c.x, view.ty, c.z);
-  const dir = new THREE.Vector3(...view.dir).normalize();
+  const dir = new THREE.Vector3(...((innerHeight > innerWidth && view.pdir) ? view.pdir : view.dir)).normalize();
   const th = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
   const aspect = camera.aspect;
   const X = FIT_LIMITS.x, Y = FIT_LIMITS.y;
@@ -269,6 +283,7 @@ function updateLabels(){
   }
   // 稳定顺序：靠南（anchor y 小）的标签先放，布局在旋转时不会闪烁跳动
   const order = anchors.filter(a=>a.visible).sort((a,b)=>a.ay0 - b.ay0);
+  const narrow = Math.min(innerWidth, innerHeight) <= 720;  // 手机窄屏：放不下就隐藏，不硬叠
   for(const o of order){
     const el = labelEls[o.i];
     const w = el._w || 70, h = el._h || 22;
@@ -285,6 +300,13 @@ function updateLabels(){
         bestCost = cost; best = [dx, dy]; bestRect = rect;
         if(bestCost < 0.05) break;
       }
+    }
+    // 窄屏（手机）：所有候选都冲突、或只能被推到离锚点很远时，隐藏该标签；
+    // 放大后锚点散开、周边有空位，标签会自然出现
+    if(narrow && (bestCost >= 400 || Math.hypot(best[0], best[1]) > 80)){
+      el.style.opacity = 0;
+      leaderEls[o.i].line.style.display = 'none'; leaderEls[o.i].dot.style.display = 'none';
+      continue;
     }
     // 全部候选都冲突时兜底：夹回屏幕内
     if(bestCost >= 1000){
@@ -372,6 +394,8 @@ addEventListener('resize', ()=>{
   camera.aspect = innerWidth/innerHeight; camera.updateProjectionMatrix();
   renderer.setSize(innerWidth, innerHeight);
   measureObstacles();
+  // 窄屏会隐藏英文副标签，宽度变了，重测一次标签尺寸
+  for(const el of labelEls){ el._w = el.offsetWidth || 60; el._h = el.offsetHeight || 22; }
 });
 
 (async function boot(){
@@ -414,6 +438,10 @@ addEventListener('resize', ()=>{
   (function tick(){
     requestAnimationFrame(tick);
     controls.update();
+    // 雾随相机距离放大：竖屏/俯视视角相机拉得很远时避免整座校园被雾洗白（PC 原距离下保持 2600..5200 不变）
+    const camD = camera.position.distanceTo(controls.target);
+    scene.fog.near = Math.max(2600, camD * 0.85);
+    scene.fog.far = scene.fog.near * 2;
     // OrbitControls 只改了 camera.position/quaternion；先刷新 matrixWorld，
     // 让本帧的标签/楼号投影与渲染用的相机完全一致（否则拖动旋转时叠加层会滞后一帧）
     camera.updateMatrixWorld(true);

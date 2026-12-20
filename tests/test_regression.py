@@ -76,9 +76,11 @@ def test_web_assets():
     html = open(os.path.join(ROOT, 'web', 'index.html'), encoding='utf-8').read()
     assert "import './viewer.js'" in html
     assert 'id="btnNos"' in html  # 楼栋编号开关按钮（默认开启）
+    assert 'id="hint"' in html and 'viewport-fit=cover' in html  # 手机端：操作提示 + 安全区
     js = open(os.path.join(ROOT, 'web', 'viewer.js'), encoding='utf-8').read()
     assert 'updateBuildingNos' in js and 'camera.updateMatrixWorld(true)' in js
     assert 'nosOn' in js and 'btnNos.onclick' in js
+    assert 'IS_COARSE' in js and 'pdir' in js  # 移动端渲染降载 + 竖屏取景
 
 
 def test_outputs_budget_if_built():
